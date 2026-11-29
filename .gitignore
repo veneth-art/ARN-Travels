@@ -4,3 +4,8 @@ dist/
 .claude.agent//
 .claude/
 .cursor/
+.e.env.examplev.txt
+*.txt
+
+.tests/
+
