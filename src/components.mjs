@@ -64,7 +64,21 @@ export function header(current) {
     ${logo}
     <nav class="site-nav" aria-label="Main">
       <button class="menu-button" type="button" popovertarget="site-menu">${icon('list')}<span>Menu</span></button>
-      <ul id="site-menu" class="site-menu" popover>${links}</ul>
+      <ul id="site-menu" class="site-menu" popover>
+        <div class="menu-header">
+          ${logo}
+          <button class="site-menu-close" type="button" aria-label="Close menu">${icon('x')}</button>
+        </div>
+        <nav class="menu-list" aria-label="Main navigation">
+          ${links}
+        </nav>
+        <div class="menu-divider"></div>
+        <div class="menu-actions">
+          <a class="btn btn-primary" href="${bookLink()}">${icon('calendar-check')}Book a trip</a>
+          <a class="btn btn-quiet" href="${waLink()}">${icon('whatsapp-logo')}WhatsApp us</a>
+          <a class="btn btn-quiet" href="tel:${mobile.tel}">${icon('phone')}${mobile.display}</a>
+        </div>
+      </ul>
     </nav>
     <div class="header-actions">
       <a class="header-phone" href="tel:${mobile.tel}">${icon('phone')}<span>${mobile.display}</span></a>
@@ -82,8 +96,8 @@ export function footer() {
       <p class="mt-4 max-w-xs">Car and coach rental and tour packages. ${business.notice}</p>
       <ul class="social">
         ${business.social
-          .map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener" aria-label="ARN Travels ${s.name} (opens in a new tab)">${icon(s.icon)}</a></li>`)
-          .join('')}
+      .map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener" aria-label="ARN Travels ${s.name} (opens in a new tab)">${icon(s.icon)}</a></li>`)
+      .join('')}
       </ul>
     </div>
     <div>
@@ -136,16 +150,16 @@ export function seatFinder() {
       <legend id="finder-title">How many are travelling?</legend>
       <div class="finder-options">
         ${options
-          .map(
-            (o, i) => `<label class="chip"><input type="radio" name="group" id="g-${o.id}" value="${o.id}"${i === 1 ? ' checked' : ''}><span>${o.label}</span></label>`,
-          )
-          .join('')}
+      .map(
+        (o, i) => `<label class="chip"><input type="radio" name="group" id="g-${o.id}" value="${o.id}"${i === 1 ? ' checked' : ''}><span>${o.label}</span></label>`,
+      )
+      .join('')}
       </div>
     </fieldset>
     <div class="finder-results">
       ${vehicles
-        .map(
-          (v) => `<div class="result" data-for="${v.id}">
+      .map(
+        (v) => `<div class="result" data-for="${v.id}">
         <div class="result-head">
           <h2>${v.name}</h2>
           <p>${v.seats} + 1 seats, ${v.ac ? 'A/C' : 'Non A/C'}</p>
@@ -156,8 +170,8 @@ export function seatFinder() {
           <a class="btn btn-primary" href="${bookLink({ vehicle: v.id })}">Book a trip<span class="sr-only"> in the ${v.name}</span></a>
         </div>
       </div>`,
-        )
-        .join('')}
+      )
+      .join('')}
       <div class="result" data-for="more">
         <div class="result-head">
           <h2>Larger group</h2>
