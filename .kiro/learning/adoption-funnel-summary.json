@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "computedAt": "2026-11-29T11:52:58.610Z",
+  "daysBack": 90,
+  "funnel": {
+    "daysBack": 90,
+    "proposed": 12,
+    "accepted": 3,
+    "rejected": 0,
+    "ignored": 0,
+    "invoked": 0,
+    "successful": 0,
+    "reused": 0,
+    "acceptanceRatePct": 25,
+    "invocationRatePct": 0,
+    "successRatePct": 0,
+    "reuseRatePct": 0,
+    "avgInvocationsPerAcceptedSkill": 0,
+    "globalAdoptionRatePct": 0,
+    "adoptionScore": 8,
+    "hasData": true
+  },
+  "quality": {
+    "proposed": 12,
+    "accepted": 3,
+    "successful": 0,
+    "precisionPct": 0,
+    "recallPct": 0,
+    "f1Pct": 0,
+    "hasData": true
+  }
+}

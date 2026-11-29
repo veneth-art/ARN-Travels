@@ -1,7 +1,11 @@
-import { business, vehicles, services, reasons, about } from './content.mjs';
+import {
+  business, vehicles, services, reasons, about, testimonials, faqItems, pricingRates,
+  destinations, bookingSteps, servicePillars,
+} from './content.mjs';
 import {
   icon, esc, price, seats, seatFinder, quotes, contactBand, pageIntro,
-  bookLink, callButton, waButton, addressLine,
+  bookLink, callButton, waButton, addressLine, floatButton,
+  destinationCard, fleetCard, pillarCard, stepCard,
 } from './components.mjs';
 
 const serviceById = Object.fromEntries(services.map((s) => [s.id, s]));
@@ -18,13 +22,41 @@ const home = {
   body: `
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-content">
       <p class="notice enter" style="--d:0">${business.notice}</p>
       <h1 class="enter" style="--d:1">Cars and coaches from Virudhunagar</h1>
       <p class="lede enter" style="--d:2">Tour packages and A/C vehicle rental with experienced drivers. ${business.hours.label}, ${business.hours.days}.</p>
       <div class="actions enter" style="--d:3">
         <a class="btn btn-primary" href="${bookLink()}">Book a trip</a>
         ${callButton()}
+        ${waButton('btn btn-quiet', 'WhatsApp')}
+      </div>
+      <div class="hero-trust enter" style="--d:4">
+        <div class="trust-badge">${icon('shield-check')}<span>10+ years experience</span></div>
+        <div class="trust-badge">${icon('clock')}<span>24/7 support</span></div>
+        <div class="trust-badge">${icon('star')}<span>4.9 / 5 customer rating</span></div>
+      </div>
+    </div>
+    <div class="hero-showcase enter" style="--d:2">
+      <div class="hero-media">
+        <img src="assets/images/hero-travel.jpg" alt="Modern white 7-seater MPV cruising along a sunlit Tamil Nadu highway" width="800" height="500" fetchpriority="high">
+        <div class="hero-media-tag">
+          <span class="tag-pill">${icon('sparkle')} Verified A/C Fleet</span>
+          <p>From 4-seater sedans to 23-seater tour coaches for family and group travel</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint" id="seat-finder" aria-labelledby="finder-section-title">
+  <div class="wrap finder-band">
+    <div class="finder-intro">
+      <h2 id="finder-section-title">Find the right vehicle for your group</h2>
+      <p class="lede">Select your passenger count to compare seating capacity, air conditioning, and starting per-kilometre rates.</p>
+      <div class="actions">
+        <a class="btn btn-quiet" href="calculator.html">Estimate trip cost</a>
+        <a class="btn btn-quiet" href="fleet.html">Full fleet table</a>
       </div>
     </div>
     ${seatFinder()}
@@ -37,22 +69,45 @@ const home = {
       <h2 id="fleet-title">Vehicles with ${vehicles[0].seats} + 1 to ${vehicles.at(-1).seats} + 1 seats</h2>
       <p>${about.cars}</p>
     </div>
-    <ul class="ladder">
-      ${vehicles
-        .map(
-          (v) => `<li>
-        <div class="ladder-name">${icon(v.icon, 'icon icon-lg')}<h3>${v.name}</h3></div>
-        <div class="ladder-seats">${seats(v.seats, { label: false })}<span>${v.seats} + 1 seats, A/C</span></div>
-        ${price(v.rate)}
-      </li>`,
-        )
-        .join('')}
-    </ul>
-    <a class="btn btn-quiet mt-8" href="fleet.html">Compare vehicles and rates</a>
+    <div class="fleet-grid">
+      ${vehicles.map((v) => fleetCard(v)).join('')}
+    </div>
+    <div class="section-actions mt-8">
+      <a class="btn btn-quiet" href="fleet.html">Compare all vehicles and rates</a>
+      <a class="btn btn-primary" href="calculator.html">Estimate trip cost</a>
+    </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="services-title">
+<section class="section section-tint" aria-labelledby="dest-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="dest-title">Popular tour routes from Virudhunagar</h2>
+      <p>Day packages, temple pilgrimages and scenic hill escapes with experienced drivers across Tamil Nadu.</p>
+    </div>
+    <div class="dest-grid">
+      ${destinations.map((d) => destinationCard(d)).join('')}
+    </div>
+    <div class="section-actions mt-8">
+      <a class="btn btn-quiet" href="services.html">Explore all tour packages</a>
+      <a class="btn btn-primary" href="${bookLink({ trip: 'custom' })}">Plan custom route</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="steps-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="steps-title">How to book your journey</h2>
+      <p>Easy, quick and transparent from your first enquiry to arrival.</p>
+    </div>
+    <div class="steps-grid">
+      ${bookingSteps.map((s) => stepCard(s)).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint" aria-labelledby="services-title">
   <div class="wrap">
     <div class="section-head">
       <h2 id="services-title">Packages for every kind of trip</h2>
@@ -69,19 +124,40 @@ const home = {
   </div>
 </section>
 
-<section class="section section-tint" aria-labelledby="why-title">
-  <div class="wrap why">
-    <h2 id="why-title">Why travel with ARN</h2>
-    ${reasonsBlock()}
+<section class="section" aria-labelledby="standards-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="standards-title">Why travel with ARN Travels</h2>
+      <p>Over 10 years of reliable car and coach rental service in Virudhunagar.</p>
+    </div>
+    <div class="pillars-grid">
+      ${servicePillars.map((p) => pillarCard(p)).join('')}
+    </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="words-title">
+<section class="section section-tint" aria-labelledby="words-title">
   <div class="wrap">
     <div class="section-head">
       <h2 id="words-title">What customers say</h2>
     </div>
     ${quotes()}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="calc-promo-title">
+  <div class="wrap">
+    <div class="calc-callout">
+      <div class="calc-callout-icon">${icon('currency-inr', 'icon icon-hero')}</div>
+      <div class="calc-callout-content">
+        <h2 id="calc-promo-title">Instant trip cost estimation</h2>
+        <p>Calculate transparent rental fares based on your vehicle group, kilometres, and travel days before you book.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="calculator.html">Open Trip Calculator</a>
+          <a class="btn btn-quiet" href="fleet.html">View fleet rate sheet</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 ${contactBand('Plan your next journey', business.tagline)}`,
@@ -94,9 +170,21 @@ const fleet = {
   description: 'Compare Toyota Etios, Toyota Innova, Tempo Traveller and King Tourister: A/C vehicles with 4 + 1 to 23 + 1 seats from ARN Travels, Virudhunagar.',
   body: `
 ${pageIntro('Fleet and rates', about.cars)}
-<section class="section section-flush" aria-labelledby="compare-title">
+<section class="section section-flush" aria-labelledby="fleet-gallery-title">
   <div class="wrap">
-    <h2 id="compare-title" class="sr-only">Vehicle comparison</h2>
+    <h2 id="fleet-gallery-title" class="sr-only">Vehicle fleet gallery</h2>
+    <div class="fleet-grid">
+      ${vehicles.map((v) => fleetCard(v)).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="compare-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="compare-title">Side-by-side vehicle comparison</h2>
+      <p>Compare seating capacity, air conditioning, and per-kilometre rental pricing across our entire fleet.</p>
+    </div>
     <div class="table-wrap">
       <table class="compare">
         <caption>All listed vehicles are air-conditioned. Ask us for the current rate for your route and dates.</caption>
@@ -181,6 +269,17 @@ ${pageIntro('Services', about.journeys[1])}
   ${group('g-study', 'Schools and colleges', '', ['education'])}
   ${group('g-work', 'Business and airport travel', '', ['business', 'airport'])}
 </div>
+<section class="section" aria-labelledby="dest-services-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="dest-services-title">Featured South India tour routes</h2>
+      <p>Explore popular outstation packages departing from Virudhunagar with experienced drivers.</p>
+    </div>
+    <div class="dest-grid">
+      ${destinations.map((d) => destinationCard(d)).join('')}
+    </div>
+  </div>
+</section>
 <section class="section" aria-labelledby="temple-title">
   <div class="wrap">
     <div class="callout">
@@ -211,6 +310,9 @@ ${pageIntro('About ARN Travels', about.intro.join(' '))}
 <section class="section section-flush" aria-labelledby="story-title">
   <div class="wrap story">
     <div class="figure-block">
+      <div class="story-image">
+        <img src="assets/images/service-driver.jpg" alt="Experienced ARN Travels chauffeur at the steering wheel" width="600" height="400" loading="lazy">
+      </div>
       <p><strong>10+</strong> years in car and coach rental</p>
       <p><strong>24/7</strong> support, every day of the week</p>
     </div>
@@ -328,4 +430,106 @@ ${pageIntro('Contact and booking', `${business.notice} Send an enquiry, call, or
 </section>`,
 };
 
-export const pages = [home, fleet, servicesPage, aboutPage, contact];
+/* ---------- FAQ ---------- */
+const faqPage = {
+  file: 'faq.html',
+  title: 'Frequently Asked Questions | ARN Travels',
+  description: 'Answers to common questions about booking, vehicles, rates, and travel support from ARN Travels, Virudhunagar.',
+  body: `
+${pageIntro('Frequently Asked Questions', 'Find quick answers about booking, vehicles, rates, and travel support.')}
+<section class="section reveal reveal-delay-1" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="faq-grid">
+      ${faqItems
+        .map(
+          (cat) => `<div class="faq-category reveal reveal-delay-2">
+          <h3>${cat.category}</h3>
+          <ul class="faq-list">
+            ${cat.items
+              .map(
+                (item, i) => `<li>
+              <details class="faq-item">
+                <summary>${esc(item.q)}</summary>
+                <p>${esc(item.a)}</p>
+              </details>
+            </li>`,
+              )
+              .join('')}
+          </ul>
+        </div>`,
+        )
+        .join('')}
+    </div>
+  </div>
+</section>
+${contactBand('Still have a question?', 'Call or WhatsApp us any time - we are open 24 hours.')}`,
+};
+
+/* ---------- Pricing calculator ---------- */
+const calculatorPage = {
+  file: 'calculator.html',
+  title: 'Trip Cost Calculator | ARN Travels',
+  description: 'Estimate your trip cost based on vehicle, distance, and days - from ARN Travels, Virudhunagar.',
+  body: `
+${pageIntro('Trip Cost Calculator', 'Get an instant estimate for your vehicle rental. Actual quote may vary based on route and dates.')}
+<section class="section section-flush reveal reveal-delay-1" aria-labelledby="calc-title">
+  <div class="wrap">
+    <div class="calc-shell">
+      <h2 id="calc-title" class="calc-heading">Estimate your rental fare</h2>
+      <div class="calc-presets" aria-label="Popular route presets">
+        <span class="calc-presets-label">Quick routes from Virudhunagar:</span>
+        <button class="btn btn-quiet btn-small" type="button" data-preset-km="100" data-preset-days="1">Madurai round trip (100 km)</button>
+        <button class="btn btn-quiet btn-small" type="button" data-preset-km="220" data-preset-days="1">Courtallam round trip (220 km)</button>
+        <button class="btn btn-quiet btn-small" type="button" data-preset-km="320" data-preset-days="2">Kodaikanal 2-day (320 km)</button>
+        <button class="btn btn-quiet btn-small" type="button" data-preset-km="340" data-preset-days="2">Rameswaram 2-day (340 km)</button>
+      </div>
+      <form id="calculator" aria-labelledby="calc-title" novalidate>
+        <div class="calc-fields">
+          <div class="calc-field">
+            <label for="calc-vehicle">Vehicle type</label>
+            <select id="calc-vehicle" name="vehicle" required>
+              ${pricingRates
+                .map(
+                  (r) => {
+                    const v = vehicles.find((x) => x.group === r.group);
+                    return `<option value="${r.group}" data-id="${v?.id || ''}" data-perkm="${r.perKm}" data-base="${r.base}" data-driver="${r.driver}">
+                    ${esc(r.vehicle)} (${r.group} seats)
+                  </option>`;
+                  },
+                )
+                .join('')}
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="calc-distance">Distance (km)</label>
+            <input id="calc-distance" name="distance" type="number" min="1" step="1" required placeholder="e.g. 250">
+          </div>
+          <div class="calc-field">
+            <label for="calc-days">Number of days</label>
+            <input id="calc-days" name="days" type="number" min="1" step="1" required value="1">
+          </div>
+        </div>
+        <p class="error mt-3" id="calc-error" role="alert" hidden></p>
+        <div class="calc-actions">
+          <button class="btn btn-primary" type="submit" id="calc-calculate">Calculate estimate</button>
+        </div>
+      </form>
+      <div class="calc-result hidden" id="calc-result">
+        <h3>Estimated cost</h3>
+        <div class="calc-breakdown">
+          <div class="calc-row"><span>Vehicle</span><span id="calc-vehicle-name"></span></div>
+          <div class="calc-row"><span>Distance rate</span><span id="calc-perkm"></span></div>
+          <div class="calc-row"><span>Base fare</span><span id="calc-base"></span></div>
+          <div class="calc-row"><span>Driver allowance</span><span id="calc-driver"></span></div>
+          <div class="calc-row calc-total"><span>Total estimate</span><span id="calc-total"></span></div>
+        </div>
+        <p class="calc-note">Toll and parking charges are extra, payable at actuals. Contact us for a confirmed quote.</p>
+        <a class="btn btn-primary btn-small mt-4" id="calc-book-link" href="${bookLink()}">Book this trip</a>
+      </div>
+    </div>
+  </div>
+</section>
+${contactBand('Get a confirmed quote', 'Share your travel details for an exact price.')}`,
+};
+
+export const pages = [home, fleet, servicesPage, aboutPage, contact, faqPage, calculatorPage];

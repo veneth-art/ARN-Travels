@@ -1,5 +1,5 @@
 /** Static build: src/ -> dist/. Run with `npm run build`. */
-import { mkdirSync, writeFileSync, copyFileSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, copyFileSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { business } from './src/content.mjs';
 import { header, footer, esc } from './src/components.mjs';
@@ -7,7 +7,7 @@ import { pages } from './src/pages.mjs';
 
 const out = 'dist';
 rmSync(out, { recursive: true, force: true });
-for (const dir of ['', 'assets/css', 'assets/js', 'assets/fonts']) mkdirSync(`${out}/${dir}`, { recursive: true });
+for (const dir of ['', 'assets/css', 'assets/js', 'assets/fonts', 'assets/images']) mkdirSync(`${out}/${dir}`, { recursive: true });
 
 const a = business.address;
 const schema = {
@@ -51,6 +51,9 @@ for (const page of pages) {
 <meta property="og:title" content="${esc(page.title)}">
 <meta property="og:description" content="${esc(page.description)}">
 <meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${business.url}/assets/images/hero-travel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
@@ -93,5 +96,11 @@ writeFileSync(
     .join('\n')}\n</urlset>\n`,
 );
 
-execFileSync('npx', ['@tailwindcss/cli', '-i', 'src/styles.css', '-o', `${out}/assets/css/site.css`, '--minify'], { stdio: 'inherit' });
+if (existsSync('src/images')) {
+  for (const file of readdirSync('src/images')) {
+    copyFileSync(`src/images/${file}`, `${out}/assets/images/${file}`);
+  }
+}
+
+execFileSync('node', ['node_modules/@tailwindcss/cli/dist/index.mjs', '-i', 'src/styles.css', '-o', `${out}/assets/css/site.css`, '--minify'], { stdio: 'inherit' });
 console.log(`Built ${pages.length} pages into ${out}/`);

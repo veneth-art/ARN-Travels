@@ -3,7 +3,12 @@ import { createRequire } from 'node:module';
 import AxeBuilder from '@axe-core/playwright';
 
 // Needs Playwright with Chromium: npm i -D playwright && npx playwright install chromium
-const { chromium } = createRequire(import.meta.url)('playwright');
+let chromium;
+try {
+  chromium = createRequire(import.meta.url)('playwright-core').chromium;
+} catch {
+  chromium = createRequire(import.meta.url)('playwright').chromium;
+}
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, statSync, mkdirSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
@@ -17,13 +22,13 @@ const server = createServer((req, res) => {
   res.end(readFileSync(path));
 }).listen(0);
 const base = `http://localhost:${server.address().port}`;
-const pages = ['index', 'fleet', 'services', 'about', 'contact'];
+const pages = ['index', 'fleet', 'services', 'about', 'contact', 'calculator'];
 const shots = process.env.SHOTS;
 if (shots) mkdirSync(shots, { recursive: true });
 let failures = 0, passes = 0;
 const check = (ok, msg) => { if (ok) passes++; else { failures++; console.log('FAIL', msg); } };
 
-const browser = await chromium.launch();
+const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }));
 const sizes = { phone320: [320, 640], phone375: [375, 667], iphone17promax: [440, 956], tablet: [768, 1024], laptop: [1024, 768], desktop: [1366, 768], mbp16: [1728, 1117] };
 for (const scheme of ['light', 'dark']) {
   for (const [size, [width, height]] of Object.entries(sizes)) {
