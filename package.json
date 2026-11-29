@@ -1,0 +1,18 @@
+{
+  "name": "arn-travels",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "npm run build && python3 -m http.server 4173 -d dist",
+    "test": "node tests/check.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/figtree": "^5.3.0",
+    "@phosphor-icons/core": "^2.1.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}
