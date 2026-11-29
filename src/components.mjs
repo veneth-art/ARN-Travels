@@ -163,7 +163,7 @@ export function seatFinder() {
           <h2>Larger group</h2>
           <p>The biggest vehicle listed seats ${largest} + 1. Call us to talk through your options.</p>
         </div>
-        <div class="result-foot">${callButton('btn btn-primary')}</div>
+        <div class="result-foot"></div>
       </div>
     </div>
     <p class="sr-only" id="finder-status" role="status"></p>
@@ -189,7 +189,6 @@ export function contactBand(title, text = '') {
       </div>
       <div class="actions">
         <a class="btn btn-primary" href="${bookLink()}">Book a trip</a>
-        ${callButton('btn btn-on-band')}
         ${waButton('btn btn-on-band')}
       </div>
     </div>

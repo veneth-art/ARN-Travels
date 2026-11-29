@@ -28,7 +28,6 @@ const home = {
       <p class="lede enter" style="--d:2">Tour packages and A/C vehicle rental with experienced drivers. ${business.hours.label}, ${business.hours.days}.</p>
       <div class="actions enter" style="--d:3">
         <a class="btn btn-primary" href="${bookLink()}">Book a trip</a>
-        ${callButton()}
         ${waButton('btn btn-quiet', 'WhatsApp')}
       </div>
       <div class="hero-trust enter" style="--d:4">
@@ -290,7 +289,6 @@ ${pageIntro('Services', about.journeys[1])}
         <p class="hours-line">${icon('clock')}<span><strong>${business.hours.label}</strong>, ${business.hours.days}</span></p>
         <div class="actions">
           <a class="btn btn-primary" href="${bookLink({ service: 'historical', trip: 'temple' })}">Book a trip</a>
-          ${callButton()}
           ${waButton('btn btn-quiet', 'WhatsApp us', 'Hello ARN Travels, I would like to plan a temple visit.')}
         </div>
       </div>
