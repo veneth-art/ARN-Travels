@@ -734,23 +734,13 @@
     }
   }
 
-  /* Hide header Book button and phone on mobile — they live in the drawer instead */
+  /* Hide header Book button on mobile — it lives in the drawer instead */
   .header-actions .btn {
-    display: none;
-  }
-
-  .header-phone {
     display: none;
   }
 
   @media (min-width: 40em) {
     .header-actions .btn {
-      display: inline-flex;
-    }
-  }
-
-  @media (min-width: 78em) {
-    .header-phone {
       display: inline-flex;
     }
   }

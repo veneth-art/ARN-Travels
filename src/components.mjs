@@ -81,7 +81,6 @@ export function header(current) {
       </ul>
     </nav>
     <div class="header-actions">
-      <a class="header-phone" href="tel:${mobile.tel}">${icon('phone')}<span>${mobile.display}</span></a>
       <a class="btn btn-primary btn-small" href="${bookLink()}">Book a trip</a>
     </div>
   </div>
